@@ -15,7 +15,7 @@
 1. Windows'tan **Yeniden Başlat (Restart)** diyerek Linux'a geçin (NTFS kilidi oluşmaz).
 2. Repoyu Linux ev dizinine klonlayın:
    ```bash
-   git clone <GITHUB_REPO_URL> ~/fl-iot-50dev-docker
+   git clone https://github.com/zeynepymc/bitirme_demo.git ~/fl-iot-50dev-docker
    cd ~/fl-iot-50dev-docker
    ```
 3. Docker Engine yoksa kurun (Ubuntu / Debian / Mint):
