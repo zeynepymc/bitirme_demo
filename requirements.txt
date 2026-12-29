@@ -1,0 +1,3 @@
+# Lightweight container runtime (pure NumPy FP32 Autoencoder ~35 MB RSS per container)
+numpy>=1.26
+PyYAML>=6.0

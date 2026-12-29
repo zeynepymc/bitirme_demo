@@ -1,0 +1,1119 @@
+# Generated 50-container heterogeneous FL-IoT mesh (iot-dev-00 .. iot-dev-49)
+# Set FLIOT_DATA_DIR in .env or environment (e.g. /mnt/d/fliot_data/processed on Linux, D:/fliot_data/processed on Windows).
+services:
+  iot-dev-00:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-00
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=0
+      - DEVICE_ID=iot_00_nbai_Danmini_Doorbell
+      - DATA_FILE=/data/nbaiot10_full/Danmini_Doorbell.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-01:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-01
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=1
+      - DEVICE_ID=iot_01_nbai_Ecobee_Thermosta
+      - DATA_FILE=/data/nbaiot10_full/Ecobee_Thermostat.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-02:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-02
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=2
+      - DEVICE_ID=iot_02_nbai_Ennio_Doorbell
+      - DATA_FILE=/data/nbaiot10_full/Ennio_Doorbell.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-03:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-03
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=3
+      - DEVICE_ID=iot_03_nbai_Philips_Baby_Mon
+      - DATA_FILE=/data/nbaiot10_full/Philips_Baby_Monitor_A.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-04:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-04
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=4
+      - DEVICE_ID=iot_04_nbai_Philips_Baby_Mon
+      - DATA_FILE=/data/nbaiot10_full/Philips_Baby_Monitor_B.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-05:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-05
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=5
+      - DEVICE_ID=iot_05_nbai_Provision_PT_737
+      - DATA_FILE=/data/nbaiot10_full/Provision_PT_737E_Security_Camera.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-06:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-06
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=6
+      - DEVICE_ID=iot_06_nbai_Provision_PT_838
+      - DATA_FILE=/data/nbaiot10_full/Provision_PT_838_Security_Camera.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-07:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-07
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=7
+      - DEVICE_ID=iot_07_nbai_Samsung_SNH_1011
+      - DATA_FILE=/data/nbaiot10_full/Samsung_SNH_1011_N_Webcam.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-08:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-08
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=8
+      - DEVICE_ID=iot_08_nbai_SimpleHome_XCS7_
+      - DATA_FILE=/data/nbaiot10_full/SimpleHome_XCS7_1002_WHT_Security_Camera.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-09:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-09
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=9
+      - DEVICE_ID=iot_09_nbai_SimpleHome_XCS7_
+      - DATA_FILE=/data/nbaiot10_full/SimpleHome_XCS7_1003_WHT_Security_Camera.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-10:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-10
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=10
+      - DEVICE_ID=iot_10_medb_fan_d00_0a97
+      - DATA_FILE=/data/medbiot32_mac/fan_d00_0a97.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-11:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-11
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=11
+      - DEVICE_ID=iot_11_medb_fan_d01_0a95
+      - DATA_FILE=/data/medbiot32_mac/fan_d01_0a95.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-12:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-12
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=12
+      - DEVICE_ID=iot_12_medb_fan_d02_0a96
+      - DATA_FILE=/data/medbiot32_mac/fan_d02_0a96.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-13:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-13
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=13
+      - DEVICE_ID=iot_13_medb_fan_d03_0aa7
+      - DATA_FILE=/data/medbiot32_mac/fan_d03_0aa7.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-14:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-14
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=14
+      - DEVICE_ID=iot_14_medb_fan_d04_0a9d
+      - DATA_FILE=/data/medbiot32_mac/fan_d04_0a9d.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-15:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-15
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=15
+      - DEVICE_ID=iot_15_medb_fan_d05_0aa5
+      - DATA_FILE=/data/medbiot32_mac/fan_d05_0aa5.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-16:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-16
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=16
+      - DEVICE_ID=iot_16_medb_fan_d06_0aa6
+      - DATA_FILE=/data/medbiot32_mac/fan_d06_0aa6.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-17:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-17
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=17
+      - DEVICE_ID=iot_17_medb_fan_d07_0aa3
+      - DATA_FILE=/data/medbiot32_mac/fan_d07_0aa3.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-18:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-18
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=18
+      - DEVICE_ID=iot_18_medb_light_d00_0ab3
+      - DATA_FILE=/data/medbiot32_mac/light_d00_0ab3.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-19:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-19
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=19
+      - DEVICE_ID=iot_19_medb_light_d01_0ab8
+      - DATA_FILE=/data/medbiot32_mac/light_d01_0ab8.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-20:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-20
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=20
+      - DEVICE_ID=iot_20_medb_light_d02_0aae
+      - DATA_FILE=/data/medbiot32_mac/light_d02_0aae.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-21:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-21
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=21
+      - DEVICE_ID=iot_21_medb_light_d03_0aa9
+      - DATA_FILE=/data/medbiot32_mac/light_d03_0aa9.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-22:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-22
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=22
+      - DEVICE_ID=iot_22_medb_light_d04_0aac
+      - DATA_FILE=/data/medbiot32_mac/light_d04_0aac.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-23:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-23
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=23
+      - DEVICE_ID=iot_23_medb_light_d05_0ab9
+      - DATA_FILE=/data/medbiot32_mac/light_d05_0ab9.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-24:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-24
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=24
+      - DEVICE_ID=iot_24_medb_light_d06_0ab0
+      - DATA_FILE=/data/medbiot32_mac/light_d06_0ab0.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-25:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-25
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=25
+      - DEVICE_ID=iot_25_medb_light_d07_0aad
+      - DATA_FILE=/data/medbiot32_mac/light_d07_0aad.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-26:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-26
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=26
+      - DEVICE_ID=iot_26_medb_lock_d00_0aca
+      - DATA_FILE=/data/medbiot32_mac/lock_d00_0aca.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-27:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-27
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=27
+      - DEVICE_ID=iot_27_medb_lock_d01_0abe
+      - DATA_FILE=/data/medbiot32_mac/lock_d01_0abe.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-28:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-28
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=28
+      - DEVICE_ID=iot_28_medb_lock_d02_0ac4
+      - DATA_FILE=/data/medbiot32_mac/lock_d02_0ac4.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-29:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-29
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=29
+      - DEVICE_ID=iot_29_medb_lock_d03_0ac2
+      - DATA_FILE=/data/medbiot32_mac/lock_d03_0ac2.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-30:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-30
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=30
+      - DEVICE_ID=iot_30_medb_lock_d04_0acf
+      - DATA_FILE=/data/medbiot32_mac/lock_d04_0acf.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-31:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-31
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=31
+      - DEVICE_ID=iot_31_medb_lock_d05_0ac0
+      - DATA_FILE=/data/medbiot32_mac/lock_d05_0ac0.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-32:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-32
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=32
+      - DEVICE_ID=iot_32_medb_lock_d06_0ac1
+      - DATA_FILE=/data/medbiot32_mac/lock_d06_0ac1.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-33:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-33
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=33
+      - DEVICE_ID=iot_33_medb_lock_d07_0acd
+      - DATA_FILE=/data/medbiot32_mac/lock_d07_0acd.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-34:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-34
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=34
+      - DEVICE_ID=iot_34_medb_switch_d00_0a91
+      - DATA_FILE=/data/medbiot32_mac/switch_d00_0a91.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-35:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-35
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=35
+      - DEVICE_ID=iot_35_medb_switch_d01_0a8a
+      - DATA_FILE=/data/medbiot32_mac/switch_d01_0a8a.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-36:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-36
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=36
+      - DEVICE_ID=iot_36_medb_switch_d02_0a8e
+      - DATA_FILE=/data/medbiot32_mac/switch_d02_0a8e.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-37:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-37
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=37
+      - DEVICE_ID=iot_37_medb_switch_d03_0a8f
+      - DATA_FILE=/data/medbiot32_mac/switch_d03_0a8f.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-38:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-38
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=38
+      - DEVICE_ID=iot_38_medb_switch_d04_0a89
+      - DATA_FILE=/data/medbiot32_mac/switch_d04_0a89.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-39:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-39
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=39
+      - DEVICE_ID=iot_39_medb_switch_d05_0a8d
+      - DATA_FILE=/data/medbiot32_mac/switch_d05_0a8d.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-40:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-40
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=40
+      - DEVICE_ID=iot_40_medb_switch_d06_0a8b
+      - DATA_FILE=/data/medbiot32_mac/switch_d06_0a8b.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-41:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-41
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=41
+      - DEVICE_ID=iot_41_medb_switch_d07_0a8c
+      - DATA_FILE=/data/medbiot32_mac/switch_d07_0a8c.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-42:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-42
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=42
+      - DEVICE_ID=iot_42_medb_torii_fan
+      - DATA_FILE=/data/medbiot9/torii_fan.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-43:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-43
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=43
+      - DEVICE_ID=iot_43_medb_torii_light
+      - DATA_FILE=/data/medbiot9/torii_light.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-44:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-44
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=44
+      - DEVICE_ID=iot_44_medb_torii_lock
+      - DATA_FILE=/data/medbiot9/torii_lock.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-45:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-45
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=45
+      - DEVICE_ID=iot_45_medb_torii_raspberry2
+      - DATA_FILE=/data/medbiot9/torii_raspberry2.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-46:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-46
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=46
+      - DEVICE_ID=iot_46_medb_torii_switch
+      - DATA_FILE=/data/medbiot9/torii_switch.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-47:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-47
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=47
+      - DEVICE_ID=iot_47_nbai_dev_00
+      - DATA_FILE=/data/nbaiot30_dirichlet_a01/dev_00.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-48:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-48
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=48
+      - DEVICE_ID=iot_48_nbai_dev_01
+      - DATA_FILE=/data/nbaiot30_dirichlet_a01/dev_01.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  iot-dev-49:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-dev-49
+    restart: "no"
+    mem_limit: 128m
+    cpus: '0.25'
+    environment:
+      - DEVICE_IDX=49
+      - DEVICE_ID=iot_49_nbai_dev_02
+      - DATA_FILE=/data/nbaiot30_dirichlet_a01/dev_02.npz
+      - HOST=0.0.0.0
+      - PORT=8000
+      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - MAX_TRAIN=800
+      - MAX_EVAL=600
+      - MAX_EVAL_ATTACKS=800
+    volumes:
+      - ${FLIOT_DATA_DIR:-/mnt/d/fliot_data/processed}:/data:ro
+    networks:
+      - iot_mesh
+  coordinator:
+    image: fl-iot-50dev:latest
+    build: .
+    container_name: iot-coordinator
+    restart: "no"
+    depends_on:
+      - iot-dev-00
+      - iot-dev-01
+      - iot-dev-02
+      - iot-dev-03
+      - iot-dev-04
+      - iot-dev-05
+      - iot-dev-06
+      - iot-dev-07
+      - iot-dev-08
+      - iot-dev-09
+      - iot-dev-10
+      - iot-dev-11
+      - iot-dev-12
+      - iot-dev-13
+      - iot-dev-14
+      - iot-dev-15
+      - iot-dev-16
+      - iot-dev-17
+      - iot-dev-18
+      - iot-dev-19
+      - iot-dev-20
+      - iot-dev-21
+      - iot-dev-22
+      - iot-dev-23
+      - iot-dev-24
+      - iot-dev-25
+      - iot-dev-26
+      - iot-dev-27
+      - iot-dev-28
+      - iot-dev-29
+      - iot-dev-30
+      - iot-dev-31
+      - iot-dev-32
+      - iot-dev-33
+      - iot-dev-34
+      - iot-dev-35
+      - iot-dev-36
+      - iot-dev-37
+      - iot-dev-38
+      - iot-dev-39
+      - iot-dev-40
+      - iot-dev-41
+      - iot-dev-42
+      - iot-dev-43
+      - iot-dev-44
+      - iot-dev-45
+      - iot-dev-46
+      - iot-dev-47
+      - iot-dev-48
+      - iot-dev-49
+    command: ["python", "-m", "iot50.cli", "run-docker-mesh", "--out", "/results/docker_50dev"]
+    volumes:
+      - ./results:/results
+      - ./devices_manifest.json:/app/devices_manifest.json:ro
+    networks:
+      - iot_mesh
+
+networks:
+  iot_mesh:
+    driver: bridge

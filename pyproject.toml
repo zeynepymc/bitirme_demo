@@ -1,0 +1,16 @@
+[project]
+name = "fl-iot-50dev-docker"
+version = "0.1.0"
+description = "50-device heterogeneous containerized IoT anomaly detection with full compression, defense, trust, bandit, and k-of-n alarm pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "torch>=2.2", "scikit-learn>=1.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
