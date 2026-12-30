@@ -75,6 +75,13 @@ class WorkerState:
         cap_bytes = int(payload.get("reassembly_cap_bytes", DEFAULT_REASSEMBLY_CAP_BYTES))
         bandit_mode = str(payload.get("bandit_mode", "thompson"))
         k_select = int(payload.get("k_select", 6))
+        q_enter = float(payload.get("quarantine_enter", 0.15))
+        q_exit = float(payload.get("quarantine_exit", 0.22))
+        enable_drift = bool(payload.get("enable_drift_detection", True))
+        drift_window = int(payload.get("drift_window", 3))
+        drift_delta_thresh = float(payload.get("drift_delta_thresh", 0.25))
+        drift_high_trust_min = float(payload.get("drift_high_trust_min", 0.35))
+        drift_penalty_mult = float(payload.get("drift_penalty_mult", 1.65))
 
         mask, mask_meta = make_shared_mask(mask_type, w0, target_active=target_active, mask_seed=mask_seed)
         self.ae = NumPyAutoencoder(input_dim=self.input_dim, optimizer=optimizer, lr=lr)
@@ -84,7 +91,15 @@ class WorkerState:
         self.tpl.set_mask(mask)
         self.codec = ErrorFeedbackCodec(mask, topk_ratio=topk_ratio, error_feedback=error_feedback, dense_fp32=(mask_type == "dense" and topk_ratio >= 1.0))
         self.reassembly = BoundedReassemblyBuffer(ttl_us=250_000, max_bytes=cap_bytes)
-        self.trust = TrustManager()
+        self.trust = TrustManager(
+            quarantine_enter=q_enter,
+            quarantine_exit=q_exit,
+            enable_drift_detection=enable_drift,
+            drift_window=drift_window,
+            drift_delta_thresh=drift_delta_thresh,
+            drift_high_trust_min=drift_high_trust_min,
+            drift_penalty_mult=drift_penalty_mult,
+        )
         self.bandit = BanditSelector(self.device_idx, mode=bandit_mode, pool_size=15, k_select=k_select, n_explore=2)
         self.w_prev_round = None
         self.w_snapshot_pre_round = clone_state(self.ae.get_state())
@@ -121,7 +136,7 @@ class WorkerState:
         blob, cinfo = self.codec.encode_delta(self.ae.get_state(), self.w_snapshot_pre_round)
         self.last_stats["tx_bytes"] += len(blob)
         self.last_stats["rounds_trained"] += 1
-        return {
+        out = {
             "device_idx": self.device_idx,
             "round_idx": r_idx,
             "train_loss": round(loss, 6),
@@ -130,6 +145,9 @@ class WorkerState:
             "delta_b64": base64.b64encode(blob).decode("ascii"),
             "rss_bytes": current_process_rss_bytes(),
         }
+        if bool(payload.get("return_post_state", False)):
+            out["post_b64"] = _np_to_b64(self.ae.get_state())
+        return out
 
     def receive_round(self, payload: dict) -> dict:
         assert self.ae is not None and self.tpl is not None and self.codec is not None and self.bandit is not None
@@ -146,6 +164,7 @@ class WorkerState:
         frag_dropped = 0
         for p in packets:
             src = int(p["src"])
+            v_src = int(p.get("v_src", src))
             if src not in chosen:
                 continue
             raw_blob = base64.b64decode(p["delta_b64"])
@@ -153,7 +172,7 @@ class WorkerState:
             chunks = fragment_payload(raw_blob, 1200)
             lost_set = {int(i) for i in p.get("lost_frags", [])}
             delays = p.get("frag_delays_us", [15_000] * len(chunks))
-            msg_id = f"r{r_idx}_s{src}_d{self.device_idx}"
+            msg_id = f"r{r_idx}_s{v_src}_d{self.device_idx}"
             complete_blob: Optional[bytes] = None
             for fi, ch in enumerate(chunks):
                 if fi in lost_set:
@@ -162,12 +181,12 @@ class WorkerState:
                 self.last_stats["rx_bytes"] += len(ch)
                 d_us = send_us + int(delays[fi] if fi < len(delays) else 15_000)
                 st_code, blob_out, _ = self.reassembly.push(
-                    MessageFragment(msg_id, r_idx, r_idx, src, self.device_idx, fi, len(chunks), send_us, d_us, ch, frag_checksum(ch))
+                    MessageFragment(msg_id, r_idx, r_idx, v_src, self.device_idx, fi, len(chunks), send_us, d_us, ch, frag_checksum(ch))
                 )
                 if st_code == "complete" and blob_out is not None:
                     complete_blob = blob_out
             if complete_blob is not None:
-                incoming_decoded.append((src, self.codec.decode_delta_to_state(complete_blob, base_st)))
+                incoming_decoded.append((v_src, self.codec.decode_delta_to_state(complete_blob, base_st)))
 
         self.reassembly.flush_expired(send_us + 1_000_000)
 
@@ -197,6 +216,13 @@ class WorkerState:
             "decoded_count": len(incoming_decoded),
             "frag_dropped": frag_dropped,
             "summary": r_sum,
+            "per_peer": [
+                {"src": int(pr["src"]), "accepted": bool(pr["accepted"]), "reason": str(pr["reason"])}
+                for pr in per_peer
+            ],
+            "quarantined_peers": sorted(self.trust.quarantined_peers()),
+            "peer_trust_scores": self.trust.scores_snapshot(),
+            "drift_events": [e for e in self.trust.drift_events if e["round"] == r_idx],
             "peak_reassembly_bytes": int(self.reassembly.peak_bytes),
             "evict_count": int(self.reassembly.evict_count),
             "rss_bytes": current_process_rss_bytes(),

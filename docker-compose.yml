@@ -14,7 +14,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Danmini_Doorbell.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -35,7 +35,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Ecobee_Thermostat.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -56,7 +56,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Ennio_Doorbell.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -77,7 +77,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Philips_Baby_Monitor_A.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -98,7 +98,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Philips_Baby_Monitor_B.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -119,7 +119,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Provision_PT_737E_Security_Camera.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -140,7 +140,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Provision_PT_838_Security_Camera.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -161,7 +161,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/Samsung_SNH_1011_N_Webcam.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -182,7 +182,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/SimpleHome_XCS7_1002_WHT_Security_Camera.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -203,7 +203,7 @@ services:
       - DATA_FILE=/data/nbaiot10_full/SimpleHome_XCS7_1003_WHT_Security_Camera.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -224,7 +224,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d00_0a97.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -245,7 +245,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d01_0a95.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -266,7 +266,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d02_0a96.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -287,7 +287,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d03_0aa7.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -308,7 +308,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d04_0a9d.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -329,7 +329,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d05_0aa5.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -350,7 +350,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d06_0aa6.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -371,7 +371,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/fan_d07_0aa3.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -392,7 +392,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d00_0ab3.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -413,7 +413,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d01_0ab8.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -434,7 +434,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d02_0aae.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -455,7 +455,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d03_0aa9.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -476,7 +476,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d04_0aac.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -497,7 +497,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d05_0ab9.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -518,7 +518,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d06_0ab0.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -539,7 +539,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/light_d07_0aad.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -560,7 +560,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d00_0aca.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -581,7 +581,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d01_0abe.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -602,7 +602,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d02_0ac4.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -623,7 +623,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d03_0ac2.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -644,7 +644,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d04_0acf.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -665,7 +665,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d05_0ac0.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -686,7 +686,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d06_0ac1.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -707,7 +707,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/lock_d07_0acd.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -728,7 +728,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d00_0a91.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -749,7 +749,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d01_0a8a.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -770,7 +770,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d02_0a8e.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -791,7 +791,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d03_0a8f.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -812,7 +812,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d04_0a89.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -833,7 +833,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d05_0a8d.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -854,7 +854,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d06_0a8b.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -875,7 +875,7 @@ services:
       - DATA_FILE=/data/medbiot32_mac/switch_d07_0a8c.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -896,7 +896,7 @@ services:
       - DATA_FILE=/data/medbiot9/torii_fan.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -917,7 +917,7 @@ services:
       - DATA_FILE=/data/medbiot9/torii_light.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -938,7 +938,7 @@ services:
       - DATA_FILE=/data/medbiot9/torii_lock.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -959,7 +959,7 @@ services:
       - DATA_FILE=/data/medbiot9/torii_raspberry2.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -980,7 +980,7 @@ services:
       - DATA_FILE=/data/medbiot9/torii_switch.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"edge_camera\", \"p_wake\": 0.75, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "edge_camera", "p_wake": 0.75, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -1001,7 +1001,7 @@ services:
       - DATA_FILE=/data/nbaiot30_dirichlet_a01/dev_00.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"smart_hub\", \"p_wake\": 0.85, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "smart_hub", "p_wake": 0.85, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -1022,7 +1022,7 @@ services:
       - DATA_FILE=/data/nbaiot30_dirichlet_a01/dev_01.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"mcu_constrained\", \"p_wake\": 0.55, \"local_epochs\": 1, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "mcu_constrained", "p_wake": 0.55, "local_epochs": 1, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800
@@ -1043,7 +1043,7 @@ services:
       - DATA_FILE=/data/nbaiot30_dirichlet_a01/dev_02.npz
       - HOST=0.0.0.0
       - PORT=8000
-      - PROFILE_JSON="{\"profile\": \"sensor_sleepy\", \"p_wake\": 0.5, \"local_epochs\": 2, \"batch_size\": 32, \"mem_limit_kb\": 512}"
+      - 'PROFILE_JSON={"profile": "sensor_sleepy", "p_wake": 0.5, "local_epochs": 2, "batch_size": 32, "mem_limit_kb": 512}'
       - MAX_TRAIN=800
       - MAX_EVAL=600
       - MAX_EVAL_ATTACKS=800

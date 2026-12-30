@@ -1,0 +1,82 @@
+{
+  "id": "k_of_n_alarm",
+  "title": "k-of-n Ortak Alarm Matrisi",
+  "source": "real_50dev_plus_synthetic_ref",
+  "synthetic_ref": [
+    {
+      "k_required": 2,
+      "attack_confirm_tpr": 1.0,
+      "false_alarm_fpr": 0.2,
+      "n_malicious": 15,
+      "n_quarantined": 13,
+      "total_votes": 520,
+      "accepted_votes": 347,
+      "dropped_ttl": 8,
+      "dropped_duplicate": 26,
+      "dropped_quarantined": 139
+    },
+    {
+      "k_required": 3,
+      "attack_confirm_tpr": 1.0,
+      "false_alarm_fpr": 0.0,
+      "n_malicious": 15,
+      "n_quarantined": 13,
+      "total_votes": 520,
+      "accepted_votes": 341,
+      "dropped_ttl": 8,
+      "dropped_duplicate": 30,
+      "dropped_quarantined": 141
+    },
+    {
+      "k_required": 4,
+      "attack_confirm_tpr": 1.0,
+      "false_alarm_fpr": 0.0,
+      "n_malicious": 15,
+      "n_quarantined": 13,
+      "total_votes": 520,
+      "accepted_votes": 360,
+      "dropped_ttl": 8,
+      "dropped_duplicate": 32,
+      "dropped_quarantined": 120
+    }
+  ],
+  "docker_real_sign_flip_30": [
+    {
+      "accepted_votes": 317,
+      "attack_confirm_tpr": 0.85,
+      "dropped_duplicate": 23,
+      "dropped_quarantined": 172,
+      "dropped_ttl": 8,
+      "false_alarm_fpr": 0.7,
+      "k_required": 2,
+      "mean_local_quarantined": 18.34,
+      "n_malicious": 15,
+      "total_votes": 520
+    },
+    {
+      "accepted_votes": 297,
+      "attack_confirm_tpr": 0.7,
+      "dropped_duplicate": 24,
+      "dropped_quarantined": 191,
+      "dropped_ttl": 8,
+      "false_alarm_fpr": 0.65,
+      "k_required": 3,
+      "mean_local_quarantined": 18.34,
+      "n_malicious": 15,
+      "total_votes": 520
+    },
+    {
+      "accepted_votes": 299,
+      "attack_confirm_tpr": 0.75,
+      "dropped_duplicate": 28,
+      "dropped_quarantined": 185,
+      "dropped_ttl": 8,
+      "false_alarm_fpr": 0.3,
+      "k_required": 4,
+      "mean_local_quarantined": 18.34,
+      "n_malicious": 15,
+      "total_votes": 520
+    }
+  ],
+  "description": "Sentetik %85 karantina referans\u0131 vs ger\u00e7ek 50 container yerel karantina oylamas\u0131"
+}

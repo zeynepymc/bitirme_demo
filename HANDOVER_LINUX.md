@@ -1,22 +1,24 @@
 # HANDOVER — Windows → Linux Dual-Boot Devir Belgesi (`BM495/496 FL-IoT`)
 
-**Tarih:** 29 Aralık 2026  
+**Tarih:** 30 Aralık 2026 (Linux Nihai Sürüm Tamamlandı & Push Edildi)  
 **Proje:** BM495/496 — *Federe Öğrenme ile Kaynak Kısıtlı IoT Cihazlarında Anomali Tespiti* (Gazi Üniversitesi)  
 **Ekip:** Kerem Kapısız · Zeynep Yamaç · Mehmet Arhan Efe · **Danışman:** Dr. Muhammet Ünal  
 **GitHub Repo:** `https://github.com/zeynepymc/bitirme_demo.git` (branch: `main`)
 
-> **Bu belgenin amacı:** Windows oturumundaki konuşma geçmişi Linux'ta görünmeyeceği için, Windows'ta yapılan tüm işlerin, doğrulanan sayısal sonuçların, mimari kuralların ve Linux'ta devam edilmesi gereken tüm adımların tek dosyada eksiksiz devridir.
+> **Güncel Durum (30 Aralık 2026):** Linux tarafındaki P0, P1 ve P2 maddelerinin tamamı, 50 gerçek Linux Docker container'ında 6 senaryo (Temiz, `%30 sign_flip` savunma kapalı/açık, `%30 alie`, `%30 sleeper`, `%30 collusion_borderline`), `medbiot9` (Torii) `train`-bazlı normalizasyon (`MSE 57,34 → 0,12`), `10 → 50 → 300 → 500` ölçek taraması, 8 yayın kalitesinde grafik (`presentation_figures/`) ve canlı jüri demo paneli (`dashboard/` + `scripts/run_jury_demo.sh`) **tamamlandı ve `main` dalına push edildi**.  
+> Windows tarafında `git pull origin main` ile tüm raporlara ([docs/LINUX_FINAL_RAPORU.md](docs/LINUX_FINAL_RAPORU.md)), grafiklere ve dashboard'a hemen erişilebilir.
 
 ---
 
-## 1. Linux Antigravity İçin Hızlı Başlangıç (Kopyala-Yapıştır)
+## 1. Hızlı Jüri Demosu & Windows'ta İnceleme
 
-Linux'ta repoyu klonladıktan sonra Antigravity'ye ilk mesaj olarak şunu verebilirsin:
+```bash
+# Linux'ta canlı 50 Docker container + http://localhost:8500 paneli:
+bash scripts/run_jury_demo.sh /mnt/d/fliot_data/processed
 
-```text
-Bu repo https://github.com/zeynepymc/bitirme_demo.git üzerinden Linux dual-boot ortamına alındı.
-Önce HANDOVER_LINUX.md ve docs/Karar_ve_Oneri_Ozeti_guncel_v2.md dosyalarını oku.
-Mevcut testleri ve mimari kuralları (SRS-ICI-02, SRS-DNY-03, AST RNG hijyeni, salt-okunur veri) bozmadan Bölüm 6'daki P0 adımından (Docker Engine + 50 gerçek Linux container + docker stats doğrulaması) başla.
+# Windows'ta güncel çıktıları çekmek için:
+git pull origin main
+python dashboard/server.py   # Replay modunda gerçek kayıtlı koşularla açılır
 ```
 
 ---

@@ -187,3 +187,137 @@ def make_synthetic_fleet(
             "poison_pool": atk.copy(),
         }
     return manifest, bundle
+
+
+def apply_device_train_robust_norm(
+    manifest: List[dict],
+    bundle: Dict[str, dict],
+    mode: str = "none",
+    iqr_floor: float = 1.0,
+    target_datasets: Optional[set[str]] = None,
+) -> Dict[str, dict]:
+    """Fit median/IQR STRICTLY on each device's `train` split (zero dev/cal/test leakage).
+
+    Supported modes:
+    - "none": shallow copy of original arrays.
+    - "device_robust_iqr": z = (x - med_train) / max(iqr_train, iqr_floor).
+    - "device_robust_asinh": arcsinh(z) (smooth monotonic tail compression).
+    """
+    if mode not in ("none", "device_robust_iqr", "device_robust_asinh"):
+        raise ValueError(f"Unknown normalization mode: {mode}")
+    out_bundle: Dict[str, dict] = {}
+    for entry in manifest:
+        dev_id = entry["device_id"]
+        sp = bundle[dev_id]
+        if mode == "none" or (target_datasets is not None and entry["dataset"] not in target_datasets):
+            out_bundle[dev_id] = {k: v.copy() for k, v in sp.items()}
+            continue
+        tr = np.asarray(sp["train"], dtype=np.float32)
+        if len(tr) == 0:
+            out_bundle[dev_id] = {k: v.copy() for k, v in sp.items()}
+            continue
+        med = np.median(tr, axis=0).astype(np.float32)
+        iqr = np.maximum(
+            np.percentile(tr, 75, axis=0) - np.percentile(tr, 25, axis=0),
+            float(iqr_floor),
+        ).astype(np.float32)
+        new_sp: dict = {}
+        for k, v in sp.items():
+            arr = np.asarray(v, dtype=np.float32)
+            if arr.ndim != 2 or len(arr) == 0:
+                new_sp[k] = arr.copy()
+                continue
+            z = (arr - med) / iqr
+            if mode == "device_robust_asinh":
+                new_sp[k] = np.arcsinh(z).astype(np.float32)
+            else:
+                new_sp[k] = z.astype(np.float32)
+        out_bundle[dev_id] = new_sp
+    return out_bundle
+
+
+def build_scaled_fleet(
+    data_root: Union[str, Path] = DATA_ROOT,
+    n_devices: int = 50,
+    scale_seed: int = 500,
+    max_train: int = 400,
+    max_eval: int = 250,
+    max_eval_attacks: int = 300,
+    input_dim: int = 80,
+) -> Tuple[List[dict], Dict[str, dict]]:
+    """Build a statistically grounded 10/50/300/500-device fleet from the 50 real base profiles (read-only)."""
+    if int(n_devices) < 2:
+        raise ValueError("n_devices must be >= 2")
+    base_manifest, base_bundle = load_50_heterogeneous_fleet(
+        data_root=data_root,
+        max_train=max_train,
+        max_eval=max_eval,
+        max_eval_attacks=max_eval_attacks,
+        input_dim=input_dim,
+    )
+    if int(n_devices) == 50:
+        return base_manifest, base_bundle
+
+    if int(n_devices) <= 50:
+        # Stratified subset preserving all 4 datasets when n == 10
+        if int(n_devices) == 10:
+            pick_idxs = [0, 1, 10, 16, 22, 28, 34, 40, 42, 47]
+        else:
+            step = np.linspace(0, 49, int(n_devices), dtype=np.int64).tolist()
+            pick_idxs = [int(i) for i in step]
+        manifest_s: List[dict] = []
+        bundle_s: Dict[str, dict] = {}
+        for new_idx, b_idx in enumerate(pick_idxs):
+            bm = dict(base_manifest[b_idx])
+            old_id = bm["device_id"]
+            new_id = f"sc{int(n_devices)}_{new_idx:03d}_{bm['dataset'][:4]}_{bm['source_device_id'][:12]}"
+            bm.update({
+                "device_idx": new_idx,
+                "device_id": new_id,
+                "container_name": f"iot-dev-{new_idx:03d}",
+            })
+            manifest_s.append(bm)
+            bundle_s[new_id] = {k: v.copy() for k, v in base_bundle[old_id].items()}
+        return manifest_s, bundle_s
+
+    # Scale up > 50 by deterministically cloning/bootstrapping the 50 real base profiles
+    manifest_s = []
+    bundle_s = {}
+    for i in range(int(n_devices)):
+        b_idx = i % 50
+        bm = dict(base_manifest[b_idx])
+        old_id = bm["device_id"]
+        bsp = base_bundle[old_id]
+        prof = PROFILES[i % len(PROFILES)]
+        if i < 50:
+            new_sp = {k: v.copy() for k, v in bsp.items()}
+            new_id = old_id
+        else:
+            g = rng(scale_seed, DATA, i, int(n_devices), 0)
+            new_id = f"sc{int(n_devices)}_{i:03d}_{bm['dataset'][:4]}_{bm['source_device_id'][:10]}"
+            new_sp = {}
+            for k, v in bsp.items():
+                if v.ndim == 2 and len(v) > 8:
+                    # Resample with replacement (capped) for statistical diversity across clones
+                    take = min(len(v), max_train if k == "train" else (max_eval_attacks if k == "test_attack" else max_eval))
+                    idx_r = g.integers(0, len(v), size=take)
+                    arr = v[idx_r].copy()
+                    if k == "train":
+                        col_std = np.maximum(np.std(v, axis=0, keepdims=True), 1e-3).astype(np.float32)
+                        jitter = g.normal(0.0, 1e-3, size=arr.shape).astype(np.float32) * col_std
+                        arr = (arr + jitter).astype(np.float32)
+                    new_sp[k] = arr
+                else:
+                    new_sp[k] = v.copy()
+            if len(new_sp["train"]) > 0:
+                n_anc = max(32, int(round(0.10 * len(new_sp["train"]))))
+                new_sp["anchor"] = new_sp["train"][:n_anc].copy()
+        bm.update({
+            "device_idx": i,
+            "device_id": new_id,
+            "container_name": f"iot-dev-{i:03d}",
+            **prof,
+        })
+        manifest_s.append(bm)
+        bundle_s[new_id] = new_sp
+    return manifest_s, bundle_s

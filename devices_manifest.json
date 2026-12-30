@@ -10,7 +10,7 @@
     "local_epochs": 1,
     "local_port": 19000,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Danmini_Doorbell.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Danmini_Doorbell.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "Danmini_Doorbell"
@@ -26,7 +26,7 @@
     "local_epochs": 2,
     "local_port": 19001,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Ecobee_Thermostat.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Ecobee_Thermostat.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "Ecobee_Thermostat"
@@ -42,7 +42,7 @@
     "local_epochs": 2,
     "local_port": 19002,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Ennio_Doorbell.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Ennio_Doorbell.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "Ennio_Doorbell"
@@ -58,7 +58,7 @@
     "local_epochs": 2,
     "local_port": 19003,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Philips_Baby_Monitor_A.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Philips_Baby_Monitor_A.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "Philips_Baby_Monitor_A"
@@ -74,7 +74,7 @@
     "local_epochs": 1,
     "local_port": 19004,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Philips_Baby_Monitor_B.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Philips_Baby_Monitor_B.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "Philips_Baby_Monitor_B"
@@ -90,7 +90,7 @@
     "local_epochs": 2,
     "local_port": 19005,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Provision_PT_737E_Security_Camera.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Provision_PT_737E_Security_Camera.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "Provision_PT_737E_Security_Camera"
@@ -106,7 +106,7 @@
     "local_epochs": 2,
     "local_port": 19006,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Provision_PT_838_Security_Camera.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Provision_PT_838_Security_Camera.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "Provision_PT_838_Security_Camera"
@@ -122,7 +122,7 @@
     "local_epochs": 2,
     "local_port": 19007,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\Samsung_SNH_1011_N_Webcam.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/Samsung_SNH_1011_N_Webcam.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "Samsung_SNH_1011_N_Webcam"
@@ -138,7 +138,7 @@
     "local_epochs": 1,
     "local_port": 19008,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\SimpleHome_XCS7_1002_WHT_Security_Camera.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/SimpleHome_XCS7_1002_WHT_Security_Camera.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "SimpleHome_XCS7_1002_WHT_Security_Camera"
@@ -154,7 +154,7 @@
     "local_epochs": 2,
     "local_port": 19009,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot10_full\\SimpleHome_XCS7_1003_WHT_Security_Camera.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot10_full/SimpleHome_XCS7_1003_WHT_Security_Camera.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "SimpleHome_XCS7_1003_WHT_Security_Camera"
@@ -170,7 +170,7 @@
     "local_epochs": 2,
     "local_port": 19010,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d00_0a97.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d00_0a97.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "fan_d00_0a97"
@@ -186,7 +186,7 @@
     "local_epochs": 2,
     "local_port": 19011,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d01_0a95.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d01_0a95.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "fan_d01_0a95"
@@ -202,7 +202,7 @@
     "local_epochs": 1,
     "local_port": 19012,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d02_0a96.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d02_0a96.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "fan_d02_0a96"
@@ -218,7 +218,7 @@
     "local_epochs": 2,
     "local_port": 19013,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d03_0aa7.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d03_0aa7.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "fan_d03_0aa7"
@@ -234,7 +234,7 @@
     "local_epochs": 2,
     "local_port": 19014,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d04_0a9d.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d04_0a9d.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "fan_d04_0a9d"
@@ -250,7 +250,7 @@
     "local_epochs": 2,
     "local_port": 19015,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d05_0aa5.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d05_0aa5.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "fan_d05_0aa5"
@@ -266,7 +266,7 @@
     "local_epochs": 1,
     "local_port": 19016,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d06_0aa6.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d06_0aa6.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "fan_d06_0aa6"
@@ -282,7 +282,7 @@
     "local_epochs": 2,
     "local_port": 19017,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\fan_d07_0aa3.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/fan_d07_0aa3.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "fan_d07_0aa3"
@@ -298,7 +298,7 @@
     "local_epochs": 2,
     "local_port": 19018,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d00_0ab3.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d00_0ab3.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "light_d00_0ab3"
@@ -314,7 +314,7 @@
     "local_epochs": 2,
     "local_port": 19019,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d01_0ab8.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d01_0ab8.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "light_d01_0ab8"
@@ -330,7 +330,7 @@
     "local_epochs": 1,
     "local_port": 19020,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d02_0aae.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d02_0aae.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "light_d02_0aae"
@@ -346,7 +346,7 @@
     "local_epochs": 2,
     "local_port": 19021,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d03_0aa9.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d03_0aa9.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "light_d03_0aa9"
@@ -362,7 +362,7 @@
     "local_epochs": 2,
     "local_port": 19022,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d04_0aac.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d04_0aac.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "light_d04_0aac"
@@ -378,7 +378,7 @@
     "local_epochs": 2,
     "local_port": 19023,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d05_0ab9.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d05_0ab9.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "light_d05_0ab9"
@@ -394,7 +394,7 @@
     "local_epochs": 1,
     "local_port": 19024,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d06_0ab0.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d06_0ab0.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "light_d06_0ab0"
@@ -410,7 +410,7 @@
     "local_epochs": 2,
     "local_port": 19025,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\light_d07_0aad.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/light_d07_0aad.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "light_d07_0aad"
@@ -426,7 +426,7 @@
     "local_epochs": 2,
     "local_port": 19026,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d00_0aca.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d00_0aca.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "lock_d00_0aca"
@@ -442,7 +442,7 @@
     "local_epochs": 2,
     "local_port": 19027,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d01_0abe.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d01_0abe.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "lock_d01_0abe"
@@ -458,7 +458,7 @@
     "local_epochs": 1,
     "local_port": 19028,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d02_0ac4.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d02_0ac4.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "lock_d02_0ac4"
@@ -474,7 +474,7 @@
     "local_epochs": 2,
     "local_port": 19029,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d03_0ac2.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d03_0ac2.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "lock_d03_0ac2"
@@ -490,7 +490,7 @@
     "local_epochs": 2,
     "local_port": 19030,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d04_0acf.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d04_0acf.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "lock_d04_0acf"
@@ -506,7 +506,7 @@
     "local_epochs": 2,
     "local_port": 19031,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d05_0ac0.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d05_0ac0.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "lock_d05_0ac0"
@@ -522,7 +522,7 @@
     "local_epochs": 1,
     "local_port": 19032,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d06_0ac1.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d06_0ac1.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "lock_d06_0ac1"
@@ -538,7 +538,7 @@
     "local_epochs": 2,
     "local_port": 19033,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\lock_d07_0acd.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/lock_d07_0acd.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "lock_d07_0acd"
@@ -554,7 +554,7 @@
     "local_epochs": 2,
     "local_port": 19034,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d00_0a91.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d00_0a91.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "switch_d00_0a91"
@@ -570,7 +570,7 @@
     "local_epochs": 2,
     "local_port": 19035,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d01_0a8a.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d01_0a8a.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "switch_d01_0a8a"
@@ -586,7 +586,7 @@
     "local_epochs": 1,
     "local_port": 19036,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d02_0a8e.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d02_0a8e.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "switch_d02_0a8e"
@@ -602,7 +602,7 @@
     "local_epochs": 2,
     "local_port": 19037,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d03_0a8f.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d03_0a8f.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "switch_d03_0a8f"
@@ -618,7 +618,7 @@
     "local_epochs": 2,
     "local_port": 19038,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d04_0a89.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d04_0a89.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "switch_d04_0a89"
@@ -634,7 +634,7 @@
     "local_epochs": 2,
     "local_port": 19039,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d05_0a8d.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d05_0a8d.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "switch_d05_0a8d"
@@ -650,7 +650,7 @@
     "local_epochs": 1,
     "local_port": 19040,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d06_0a8b.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d06_0a8b.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "switch_d06_0a8b"
@@ -666,7 +666,7 @@
     "local_epochs": 2,
     "local_port": 19041,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot32_mac\\switch_d07_0a8c.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot32_mac/switch_d07_0a8c.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "switch_d07_0a8c"
@@ -682,7 +682,7 @@
     "local_epochs": 2,
     "local_port": 19042,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot9\\torii_fan.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot9/torii_fan.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "torii_fan"
@@ -698,7 +698,7 @@
     "local_epochs": 2,
     "local_port": 19043,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot9\\torii_light.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot9/torii_light.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "torii_light"
@@ -714,7 +714,7 @@
     "local_epochs": 1,
     "local_port": 19044,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot9\\torii_lock.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot9/torii_lock.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "torii_lock"
@@ -730,7 +730,7 @@
     "local_epochs": 2,
     "local_port": 19045,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot9\\torii_raspberry2.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot9/torii_raspberry2.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "torii_raspberry2"
@@ -746,7 +746,7 @@
     "local_epochs": 2,
     "local_port": 19046,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\medbiot9\\torii_switch.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/medbiot9/torii_switch.npz",
     "p_wake": 0.75,
     "profile": "edge_camera",
     "source_device_id": "torii_switch"
@@ -762,7 +762,7 @@
     "local_epochs": 2,
     "local_port": 19047,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot30_dirichlet_a01\\dev_00.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot30_dirichlet_a01/dev_00.npz",
     "p_wake": 0.85,
     "profile": "smart_hub",
     "source_device_id": "dev_00"
@@ -778,7 +778,7 @@
     "local_epochs": 1,
     "local_port": 19048,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot30_dirichlet_a01\\dev_01.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot30_dirichlet_a01/dev_01.npz",
     "p_wake": 0.55,
     "profile": "mcu_constrained",
     "source_device_id": "dev_01"
@@ -794,7 +794,7 @@
     "local_epochs": 2,
     "local_port": 19049,
     "mem_limit_kb": 512,
-    "npz_path": "D:\\fliot_data\\processed\\nbaiot30_dirichlet_a01\\dev_02.npz",
+    "npz_path": "/mnt/d/fliot_data/processed/nbaiot30_dirichlet_a01/dev_02.npz",
     "p_wake": 0.5,
     "profile": "sensor_sleepy",
     "source_device_id": "dev_02"

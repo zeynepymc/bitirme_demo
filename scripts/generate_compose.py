@@ -32,7 +32,7 @@ def generate_compose(out_path: Path | None = None) -> Path:
             "local_epochs": entry["local_epochs"],
             "batch_size": entry["batch_size"],
             "mem_limit_kb": entry["mem_limit_kb"],
-        }).replace('"', '\\"')
+        })
         lines.extend([
             f"  {svc}:",
             "    image: fl-iot-50dev:latest",
@@ -47,7 +47,7 @@ def generate_compose(out_path: Path | None = None) -> Path:
             f"      - DATA_FILE=/data/{rel}",
             "      - HOST=0.0.0.0",
             "      - PORT=8000",
-            f"      - PROFILE_JSON=\"{profile_json}\"",
+            f"      - 'PROFILE_JSON={profile_json}'",
             "      - MAX_TRAIN=800",
             "      - MAX_EVAL=600",
             "      - MAX_EVAL_ATTACKS=800",

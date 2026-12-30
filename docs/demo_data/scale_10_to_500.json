@@ -1,0 +1,253 @@
+{
+  "execution_mode": "single_docker_image_in_memory_simulator",
+  "k_select": 6,
+  "memory_512kb_ref_50": {
+    "adam": {
+      "error_feedback": true,
+      "gossip_breakdown": {
+        "ae_weights_fp32": 60512,
+        "bounded_reassembly_buffer": 92160,
+        "clf_head_fp32": 1284,
+        "combined_candidate_temp_in_place": 60512,
+        "error_feedback_residual_fp32": 40000,
+        "optimizer_state_fp32": 121024,
+        "shared_mask_bitmap": 1891,
+        "trust_bandit_alarm_tables": 6496
+      },
+      "gossip_phase_bytes": 383879,
+      "gossip_two_buf_bytes": 444391,
+      "headroom_bytes": 140409,
+      "limit_bytes": 524288,
+      "note": "Combined temp uses 1x model buffer (in-place accumulator); 2x copy adds +60,512 B.",
+      "optimizer": "adam",
+      "overall_peak_bytes": 383879,
+      "train_breakdown": {
+        "ae_weights_fp32": 60512,
+        "batch_activations_fp32": 46080,
+        "clf_head_fp32": 1284,
+        "error_feedback_residual_fp32": 40000,
+        "gradients_fp32": 60512,
+        "optimizer_state_fp32": 121024,
+        "shared_mask_bitmap": 1891,
+        "trust_bandit_alarm_tables": 6496
+      },
+      "train_phase_bytes": 337799,
+      "utilization_pct": 73.22,
+      "within_512kib": true
+    },
+    "sgd": {
+      "error_feedback": true,
+      "gossip_breakdown": {
+        "ae_weights_fp32": 60512,
+        "bounded_reassembly_buffer": 92160,
+        "clf_head_fp32": 1284,
+        "combined_candidate_temp_in_place": 60512,
+        "error_feedback_residual_fp32": 40000,
+        "optimizer_state_fp32": 0,
+        "shared_mask_bitmap": 1891,
+        "trust_bandit_alarm_tables": 6496
+      },
+      "gossip_phase_bytes": 262855,
+      "gossip_two_buf_bytes": 323367,
+      "headroom_bytes": 261433,
+      "limit_bytes": 524288,
+      "note": "Combined temp uses 1x model buffer (in-place accumulator); 2x copy adds +60,512 B.",
+      "optimizer": "sgd",
+      "overall_peak_bytes": 262855,
+      "train_breakdown": {
+        "ae_weights_fp32": 60512,
+        "batch_activations_fp32": 46080,
+        "clf_head_fp32": 1284,
+        "error_feedback_residual_fp32": 40000,
+        "gradients_fp32": 60512,
+        "optimizer_state_fp32": 0,
+        "shared_mask_bitmap": 1891,
+        "trust_bandit_alarm_tables": 6496
+      },
+      "train_phase_bytes": 216775,
+      "utilization_pct": 50.14,
+      "within_512kib": true
+    },
+    "sgd_momentum": {
+      "error_feedback": true,
+      "gossip_breakdown": {
+        "ae_weights_fp32": 60512,
+        "bounded_reassembly_buffer": 92160,
+        "clf_head_fp32": 1284,
+        "combined_candidate_temp_in_place": 60512,
+        "error_feedback_residual_fp32": 40000,
+        "optimizer_state_fp32": 60512,
+        "shared_mask_bitmap": 1891,
+        "trust_bandit_alarm_tables": 6496
+      },
+      "gossip_phase_bytes": 323367,
+      "gossip_two_buf_bytes": 383879,
+      "headroom_bytes": 200921,
+      "limit_bytes": 524288,
+      "note": "Combined temp uses 1x model buffer (in-place accumulator); 2x copy adds +60,512 B.",
+      "optimizer": "sgd_momentum",
+      "overall_peak_bytes": 323367,
+      "train_breakdown": {
+        "ae_weights_fp32": 60512,
+        "batch_activations_fp32": 46080,
+        "clf_head_fp32": 1284,
+        "error_feedback_residual_fp32": 40000,
+        "gradients_fp32": 60512,
+        "optimizer_state_fp32": 60512,
+        "shared_mask_bitmap": 1891,
+        "trust_bandit_alarm_tables": 6496
+      },
+      "train_phase_bytes": 277287,
+      "utilization_pct": 61.68,
+      "within_512kib": true
+    }
+  },
+  "rounds": 5,
+  "scales": [
+    {
+      "area_side": 100.0,
+      "clean": {
+        "auroc": 0.994219,
+        "dev_mse": 1.411441,
+        "fpr": 0.052727,
+        "test_benign_mse": 12.964184,
+        "tpr": 0.955385,
+        "train_mse": 288.982639
+      },
+      "compression_ratio": 26.471,
+      "max_peak_reassembly_bytes": 3486,
+      "mem_adam_bytes_at_n": 381959,
+      "mem_adam_pct_at_n": 72.85,
+      "n_devices": 10,
+      "round_sec_atk20": 0.075,
+      "round_sec_clean": 0.074,
+      "rounds": 5,
+      "sign_flip_20": {
+        "attacker_reject_rate": 0.7059,
+        "auroc": 0.994308,
+        "dev_mse": 1.39271,
+        "fpr": 0.052727,
+        "honest_accept_rate": 0.2231,
+        "honest_auroc": 0.992885,
+        "honest_mse": 15.885628,
+        "n_attackers": 2,
+        "test_benign_mse": 12.949079,
+        "tpr": 0.95,
+        "train_mse": 296.05745
+      },
+      "wall_sec_atk20": 0.374,
+      "wall_sec_clean": 0.371,
+      "wire_bytes_per_dev_round": 13716.0,
+      "wire_bytes_per_pkt": 2286.0
+    },
+    {
+      "area_side": 100.0,
+      "clean": {
+        "auroc": 0.982626,
+        "dev_mse": 122.517983,
+        "fpr": 0.030727,
+        "test_benign_mse": 49.66285,
+        "tpr": 0.903231,
+        "train_mse": 203.133562
+      },
+      "compression_ratio": 26.471,
+      "max_peak_reassembly_bytes": 4686,
+      "mem_adam_bytes_at_n": 383879,
+      "mem_adam_pct_at_n": 73.22,
+      "n_devices": 50,
+      "round_sec_atk20": 0.471,
+      "round_sec_clean": 0.474,
+      "rounds": 5,
+      "sign_flip_20": {
+        "attacker_reject_rate": 0.8277,
+        "auroc": 0.982549,
+        "dev_mse": 122.516443,
+        "fpr": 0.031364,
+        "honest_accept_rate": 0.2719,
+        "honest_auroc": 0.982343,
+        "honest_mse": 59.67878,
+        "n_attackers": 10,
+        "test_benign_mse": 49.864737,
+        "tpr": 0.908308,
+        "train_mse": 214.010983
+      },
+      "wall_sec_atk20": 2.356,
+      "wall_sec_clean": 2.371,
+      "wire_bytes_per_dev_round": 13716.0,
+      "wire_bytes_per_pkt": 2286.0
+    },
+    {
+      "area_side": 244.949,
+      "clean": {
+        "auroc": 0.957866,
+        "dev_mse": 179.36312,
+        "fpr": 0.071929,
+        "test_benign_mse": 101.370078,
+        "tpr": 0.926021,
+        "train_mse": 837.694045
+      },
+      "compression_ratio": 26.471,
+      "max_peak_reassembly_bytes": 4572,
+      "mem_adam_bytes_at_n": 395879,
+      "mem_adam_pct_at_n": 75.51,
+      "n_devices": 300,
+      "round_sec_atk20": 1.957,
+      "round_sec_clean": 1.959,
+      "rounds": 5,
+      "sign_flip_20": {
+        "attacker_reject_rate": 0.8164,
+        "auroc": 0.957831,
+        "dev_mse": 179.364354,
+        "fpr": 0.071786,
+        "honest_accept_rate": 0.2851,
+        "honest_auroc": 0.965875,
+        "honest_mse": 75.308235,
+        "n_attackers": 60,
+        "test_benign_mse": 101.328906,
+        "tpr": 0.925833,
+        "train_mse": 842.507738
+      },
+      "wall_sec_atk20": 9.785,
+      "wall_sec_clean": 9.795,
+      "wire_bytes_per_dev_round": 13716.0,
+      "wire_bytes_per_pkt": 2286.0
+    },
+    {
+      "area_side": 316.228,
+      "clean": {
+        "auroc": 0.95816,
+        "dev_mse": 182.470654,
+        "fpr": 0.066357,
+        "test_benign_mse": 106.551638,
+        "tpr": 0.927175,
+        "train_mse": 831.738174
+      },
+      "compression_ratio": 26.471,
+      "max_peak_reassembly_bytes": 4572,
+      "mem_adam_bytes_at_n": 405479,
+      "mem_adam_pct_at_n": 77.34,
+      "n_devices": 500,
+      "round_sec_atk20": 3.222,
+      "round_sec_clean": 3.255,
+      "rounds": 5,
+      "sign_flip_20": {
+        "attacker_reject_rate": 0.8117,
+        "auroc": 0.958169,
+        "dev_mse": 182.499686,
+        "fpr": 0.066386,
+        "honest_accept_rate": 0.2843,
+        "honest_auroc": 0.963973,
+        "honest_mse": 90.884296,
+        "n_attackers": 100,
+        "test_benign_mse": 106.628282,
+        "tpr": 0.926825,
+        "train_mse": 837.052018
+      },
+      "wall_sec_atk20": 16.111,
+      "wall_sec_clean": 16.276,
+      "wire_bytes_per_dev_round": 13716.0,
+      "wire_bytes_per_pkt": 2286.0
+    }
+  ],
+  "wall_sec_total": 69.24
+}

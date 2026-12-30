@@ -21,6 +21,11 @@ class TrustManager:
         eta_down: float = 0.45,
         quarantine_enter: float = 0.15,
         quarantine_exit: float = 0.22,
+        enable_drift_detection: bool = True,
+        drift_window: int = 3,
+        drift_delta_thresh: float = 0.25,
+        drift_high_trust_min: float = 0.35,
+        drift_penalty_mult: float = 1.65,
     ):
         assert 0.0 <= t_min < t_init < t_max < 1.0, "SRS-SAV-04a requires t_min < t_init < t_max < 1"
         assert eta_down > eta_up > 0.0, "SRS-SAV-04b requires asymmetric drop > rise"
@@ -31,12 +36,22 @@ class TrustManager:
         self.eta_down = float(eta_down)
         self.quarantine_enter = float(quarantine_enter)
         self.quarantine_exit = float(quarantine_exit)
+        self.enable_drift_detection = bool(enable_drift_detection)
+        self.drift_window = int(drift_window)
+        self.drift_delta_thresh = float(drift_delta_thresh)
+        self.drift_high_trust_min = float(drift_high_trust_min)
+        self.drift_penalty_mult = float(drift_penalty_mult)
         self._scores: Dict[int, float] = {}
         self._quarantined: Set[int] = set()
+        self._ev_history: Dict[int, List[float]] = {}
         self.events: List[dict] = []
+        self.drift_events: List[dict] = []
 
     def score(self, peer_idx: int) -> float:
         return self._scores.get(int(peer_idx), self.t_init)
+
+    def scores_snapshot(self) -> Dict[int, float]:
+        return {int(k): round(float(v), 4) for k, v in self._scores.items()}
 
     def is_quarantined(self, peer_idx: int) -> bool:
         return int(peer_idx) in self._quarantined
@@ -49,19 +64,49 @@ class TrustManager:
 
         - High evidence (`e >= 0.5`): slow asymmetric rise proportional to `(e - 0.5) * 2`.
         - Low evidence (`e < 0.5`): fast asymmetric drop proportional to `(0.5 - e) * 2`.
+        - Behavior shift (`delta_e`): if a high-trust peer's recent evidence drops sharply below
+          its prior `drift_window` average, apply `drift_penalty_mult` and record a drift event.
         - Connection drops never call `update()` so they never lower trust (SRS-SAV-05b).
         """
         p = int(peer_idx)
         e = float(np.clip(evidence, 0.0, 1.0))
         prev = self.score(p)
+        hist = self._ev_history.setdefault(p, [])
+        hist.append(e)
+
+        eff_eta_down = self.eta_down
+        drift_rec: dict | None = None
+        if self.enable_drift_detection and len(hist) >= 3 and prev >= self.drift_high_trust_min and e < 0.5:
+            prior = hist[max(0, len(hist) - 1 - self.drift_window) : -1]
+            recent = hist[-min(2, len(hist) - 1) :]
+            baseline_e = float(np.mean(prior))
+            recent_e = float(np.mean(recent))
+            delta_e = baseline_e - recent_e
+            if delta_e >= self.drift_delta_thresh:
+                eff_eta_down = min(0.95, self.eta_down * self.drift_penalty_mult)
+                drift_rec = {
+                    "round": int(round_idx),
+                    "peer": p,
+                    "event": "behavior_shift",
+                    "baseline_e": round(baseline_e, 4),
+                    "recent_e": round(recent_e, 4),
+                    "delta_e": round(delta_e, 4),
+                    "prev_trust": round(prev, 4),
+                }
+
         if e >= 0.5:
             strength = (e - 0.5) * 2.0  # in [0, 1]
             new_s = prev + self.eta_up * strength * (self.t_max - prev)
         else:
             strength = (0.5 - e) * 2.0  # in (0, 1]
-            new_s = prev - self.eta_down * strength * (prev - self.t_min)
+            new_s = prev - eff_eta_down * strength * (prev - self.t_min)
         new_s = float(np.clip(new_s, self.t_min, self.t_max))
         self._scores[p] = new_s
+
+        if drift_rec is not None:
+            drift_rec["new_trust"] = round(new_s, 4)
+            self.drift_events.append(drift_rec)
+            self.events.append(drift_rec)
 
         was_q = p in self._quarantined
         if not was_q and new_s < self.quarantine_enter:

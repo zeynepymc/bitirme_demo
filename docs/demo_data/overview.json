@@ -1,0 +1,8 @@
+{
+  "n_containers": 50,
+  "worker_mem_mib_mean": 35.96,
+  "worker_mem_mib_total": 1798.23,
+  "compression_ratio": 26.47,
+  "wire_bytes": 2286,
+  "mcu_adam_pct": 73.2
+}

@@ -27,6 +27,9 @@ class DefenseConfig:
     combined_rel_tol: float = 0.20
     mix_w: float = 0.10
     total_ext_weight: float = 0.15
+    use_low_trust_budget: bool = False
+    low_trust_threshold: float = 0.30
+    low_trust_max_share: float = 0.20
 
 
 def delta_vec(w_a: Dict[str, np.ndarray], w_b: Dict[str, np.ndarray], keys: List[str]) -> np.ndarray:
@@ -229,9 +232,33 @@ def aggregate_and_validate_round(
             "zero_norm_events": zero_norm_events, "rel_delta_combined": 0.0,
         }
 
-    # 4. Aggregate accepted peer vectors (coordinate-wise trimmed mean + trust weighting)
+    # 4. Aggregate accepted peer vectors (low-trust budget + coordinate-wise trimmed mean + trust weighting)
     mat = np.stack(accepted_vecs, axis=0)
+    m = len(accepted_vecs)
+    ext_w = min(float(cfg.total_ext_weight), float(m) * float(cfg.mix_w))
+    low_trust_count = 0
+    low_trust_budget_applied = False
+    low_trust_share_after = 0.0
+
     w_arr = np.asarray(accepted_weights, dtype=np.float64) if cfg.use_trust else None
+    if cfg.use_trust and cfg.use_low_trust_budget and w_arr is not None:
+        low_idx = [j for j, tw in enumerate(accepted_weights) if tw < cfg.low_trust_threshold]
+        high_idx = [j for j, tw in enumerate(accepted_weights) if tw >= cfg.low_trust_threshold]
+        low_trust_count = len(low_idx)
+        if low_idx and high_idx:
+            low_sum = float(w_arr[low_idx].sum())
+            tot_sum = float(w_arr.sum())
+            s_low = low_sum / max(tot_sum, 1e-12)
+            if s_low > cfg.low_trust_max_share:
+                w_arr[low_idx] *= (float(cfg.low_trust_max_share) / max(s_low, 1e-12))
+                w_arr[high_idx] *= ((1.0 - float(cfg.low_trust_max_share)) / max(1.0 - s_low, 1e-12))
+                low_trust_budget_applied = True
+            low_trust_share_after = float(w_arr[low_idx].sum() / max(float(w_arr.sum()), 1e-12))
+        elif low_idx and not high_idx:
+            ext_w = min(ext_w, float(cfg.total_ext_weight) * float(cfg.low_trust_max_share))
+            low_trust_budget_applied = True
+            low_trust_share_after = float(cfg.low_trust_max_share)
+
     if cfg.use_trimmed_mean:
         agg_vec, trim_k = coordinate_trimmed_mean(mat, w_arr, trim_beta=cfg.trim_beta)
     else:
@@ -242,8 +269,6 @@ def aggregate_and_validate_round(
         trim_k = 0
 
     w_agg = unflatten_state(agg_vec, w_base, keys)
-    m = len(accepted_vecs)
-    ext_w = min(float(cfg.total_ext_weight), float(m) * float(cfg.mix_w))
     w_combined = {k: ((1.0 - ext_w) * w_base[k] + ext_w * w_agg[k]).astype(np.float32) for k in keys}
 
     # 5. Combined candidate validation (+1 forward pass, V09/V10)
@@ -266,5 +291,8 @@ def aggregate_and_validate_round(
         "ext_weight": round(ext_w, 6),
         "zero_norm_events": int(zero_norm_events),
         "rel_delta_combined": round(float(rd_comb), 6),
+        "low_trust_count": int(low_trust_count),
+        "low_trust_budget_applied": bool(low_trust_budget_applied),
+        "low_trust_share_after": round(float(low_trust_share_after), 6),
     }
     return comb_ok, (w_combined if comb_ok else clone_state(w_base)), per_peer, summary
