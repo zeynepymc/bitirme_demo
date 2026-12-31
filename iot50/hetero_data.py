@@ -202,8 +202,10 @@ def apply_device_train_robust_norm(
     - "none": shallow copy of original arrays.
     - "device_robust_iqr": z = (x - med_train) / max(iqr_train, iqr_floor).
     - "device_robust_asinh": arcsinh(z) (smooth monotonic tail compression).
+    - "signed_log_robust_clip8": u = sign(x)*log1p(|x|), median/IQR on train (divisor=1 if IQR < 1e-6),
+      then clipped to [-8.0, +8.0] (matching Kerem's optional/ae.py preprocessing contract).
     """
-    if mode not in ("none", "device_robust_iqr", "device_robust_asinh"):
+    if mode not in ("none", "device_robust_iqr", "device_robust_asinh", "signed_log_robust_clip8"):
         raise ValueError(f"Unknown normalization mode: {mode}")
     out_bundle: Dict[str, dict] = {}
     for entry in manifest:
@@ -216,22 +218,33 @@ def apply_device_train_robust_norm(
         if len(tr) == 0:
             out_bundle[dev_id] = {k: v.copy() for k, v in sp.items()}
             continue
-        med = np.median(tr, axis=0).astype(np.float32)
-        iqr = np.maximum(
-            np.percentile(tr, 75, axis=0) - np.percentile(tr, 25, axis=0),
-            float(iqr_floor),
-        ).astype(np.float32)
+        if mode == "signed_log_robust_clip8":
+            u_tr = np.sign(tr) * np.log1p(np.abs(tr))
+            med = np.median(u_tr, axis=0).astype(np.float32)
+            raw_iqr = (np.percentile(u_tr, 75, axis=0) - np.percentile(u_tr, 25, axis=0)).astype(np.float32)
+            iqr = np.where(raw_iqr < np.float32(1e-6), np.float32(1.0), raw_iqr).astype(np.float32)
+        else:
+            med = np.median(tr, axis=0).astype(np.float32)
+            iqr = np.maximum(
+                np.percentile(tr, 75, axis=0) - np.percentile(tr, 25, axis=0),
+                float(iqr_floor),
+            ).astype(np.float32)
         new_sp: dict = {}
         for k, v in sp.items():
             arr = np.asarray(v, dtype=np.float32)
             if arr.ndim != 2 or len(arr) == 0:
                 new_sp[k] = arr.copy()
                 continue
-            z = (arr - med) / iqr
-            if mode == "device_robust_asinh":
-                new_sp[k] = np.arcsinh(z).astype(np.float32)
-            else:
+            if mode == "signed_log_robust_clip8":
+                u = np.sign(arr) * np.log1p(np.abs(arr))
+                z = np.clip((u - med) / iqr, -8.0, 8.0)
                 new_sp[k] = z.astype(np.float32)
+            else:
+                z = (arr - med) / iqr
+                if mode == "device_robust_asinh":
+                    new_sp[k] = np.arcsinh(z).astype(np.float32)
+                else:
+                    new_sp[k] = z.astype(np.float32)
         out_bundle[dev_id] = new_sp
     return out_bundle
 

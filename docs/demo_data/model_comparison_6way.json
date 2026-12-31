@@ -1,0 +1,511 @@
+{
+  "rounds": 8,
+  "n_devices": 50,
+  "wall_sec": 85.29,
+  "configs": [
+    {
+      "id": "kerem_tanh_sgd_slog",
+      "label": "Kerem (Tanh/SGD/SignedLog±8)",
+      "activation": "tanh",
+      "optimizer": "sgd",
+      "lr": 0.03,
+      "normalization": "signed_log_robust_clip8",
+      "init_mode": "xavier_uniform",
+      "memory_peak_bytes": 262855,
+      "memory_pct_512kib": 50.14,
+      "headroom_bytes": 261433,
+      "within_512kib": true,
+      "clean_overall": {
+        "train_mse": 0.462793,
+        "dev_mse": 1.320366,
+        "test_benign_mse": 1.21474,
+        "fpr": 0.01965,
+        "tpr": 0.72492,
+        "auroc": 0.965855
+      },
+      "clean_by_dataset": {
+        "medbiot32_mac": {
+          "count": 32,
+          "test_benign_mse": 0.1063,
+          "fpr": 0.0025,
+          "tpr": 0.70975,
+          "auroc": 0.999339
+        },
+        "medbiot9": {
+          "count": 5,
+          "test_benign_mse": 1.050259,
+          "fpr": 0.1215,
+          "tpr": 0.8008,
+          "auroc": 0.973492
+        },
+        "nbaiot10_full": {
+          "count": 10,
+          "test_benign_mse": 4.760115,
+          "fpr": 0.0205,
+          "tpr": 0.653,
+          "auroc": 0.845045
+        },
+        "nbaiot30_dirichlet_a01": {
+          "count": 3,
+          "test_benign_mse": 1.494321,
+          "fpr": 0.03,
+          "tpr": 1.0,
+          "auroc": 0.998663
+        }
+      },
+      "clean_honest_accept": 0.3019,
+      "sf30_overall": {
+        "train_mse": 0.462813,
+        "dev_mse": 1.31969,
+        "test_benign_mse": 1.214249,
+        "fpr": 0.0195,
+        "tpr": 0.72476,
+        "auroc": 0.965719
+      },
+      "sf30_honest_mse": 1.470234,
+      "sf30_attacker_reject": 0.9301,
+      "dev_mse_trajectory": [
+        2.0118,
+        1.9101,
+        1.7989,
+        1.6895,
+        1.5846,
+        1.4872,
+        1.3987,
+        1.3204
+      ],
+      "auroc_trajectory": [
+        0.9542,
+        0.956,
+        0.9581,
+        0.9592,
+        0.9599,
+        0.961,
+        0.9642,
+        0.9659
+      ],
+      "forgetting_delta": 0.0,
+      "wall_sec_clean": 6.52
+    },
+    {
+      "id": "zeynep_relu_adam_asinh",
+      "label": "Zeynep (ReLU/Adam/Asinh)",
+      "activation": "relu",
+      "optimizer": "adam",
+      "lr": 0.001,
+      "normalization": "device_robust_asinh",
+      "init_mode": "kaiming_uniform",
+      "memory_peak_bytes": 383879,
+      "memory_pct_512kib": 73.22,
+      "headroom_bytes": 140409,
+      "within_512kib": true,
+      "clean_overall": {
+        "train_mse": 0.030779,
+        "dev_mse": 0.082818,
+        "test_benign_mse": 0.051586,
+        "fpr": 0.01855,
+        "tpr": 0.78992,
+        "auroc": 0.997318
+      },
+      "clean_by_dataset": {
+        "medbiot32_mac": {
+          "count": 32,
+          "test_benign_mse": 0.030667,
+          "fpr": 0.002578,
+          "tpr": 0.719062,
+          "auroc": 0.999384
+        },
+        "medbiot9": {
+          "count": 5,
+          "test_benign_mse": 0.075684,
+          "fpr": 0.0885,
+          "tpr": 0.8724,
+          "auroc": 0.987646
+        },
+        "nbaiot10_full": {
+          "count": 10,
+          "test_benign_mse": 0.106181,
+          "fpr": 0.0285,
+          "tpr": 0.9124,
+          "auroc": 0.994739
+        },
+        "nbaiot30_dirichlet_a01": {
+          "count": 3,
+          "test_benign_mse": 0.052578,
+          "fpr": 0.039167,
+          "tpr": 1.0,
+          "auroc": 1.0
+        }
+      },
+      "clean_honest_accept": 0.2018,
+      "sf30_overall": {
+        "train_mse": 0.031006,
+        "dev_mse": 0.082542,
+        "test_benign_mse": 0.051261,
+        "fpr": 0.02,
+        "tpr": 0.79016,
+        "auroc": 0.997332
+      },
+      "sf30_honest_mse": 0.039857,
+      "sf30_attacker_reject": 0.9372,
+      "dev_mse_trajectory": [
+        0.3551,
+        0.1967,
+        0.1236,
+        0.1035,
+        0.0958,
+        0.0925,
+        0.0857,
+        0.0828
+      ],
+      "auroc_trajectory": [
+        0.986,
+        0.992,
+        0.9949,
+        0.9958,
+        0.9964,
+        0.9971,
+        0.9974,
+        0.9973
+      ],
+      "forgetting_delta": 0.0,
+      "wall_sec_clean": 8.036
+    },
+    {
+      "id": "alt1_relu_sgd_slog",
+      "label": "Alt-1 (ReLU/SGD/SignedLog±8)",
+      "activation": "relu",
+      "optimizer": "sgd",
+      "lr": 0.03,
+      "normalization": "signed_log_robust_clip8",
+      "init_mode": "kaiming_uniform",
+      "memory_peak_bytes": 262855,
+      "memory_pct_512kib": 50.14,
+      "headroom_bytes": 261433,
+      "within_512kib": true,
+      "clean_overall": {
+        "train_mse": 0.661104,
+        "dev_mse": 1.177555,
+        "test_benign_mse": 1.099782,
+        "fpr": 0.02035,
+        "tpr": 0.73956,
+        "auroc": 0.966945
+      },
+      "clean_by_dataset": {
+        "medbiot32_mac": {
+          "count": 32,
+          "test_benign_mse": 0.340307,
+          "fpr": 0.001016,
+          "tpr": 0.716813,
+          "auroc": 0.999357
+        },
+        "medbiot9": {
+          "count": 5,
+          "test_benign_mse": 1.312168,
+          "fpr": 0.124,
+          "tpr": 0.8212,
+          "auroc": 0.969641
+        },
+        "nbaiot10_full": {
+          "count": 10,
+          "test_benign_mse": 3.317162,
+          "fpr": 0.02325,
+          "tpr": 0.6934,
+          "auroc": 0.851961
+        },
+        "nbaiot30_dirichlet_a01": {
+          "count": 3,
+          "test_benign_mse": 1.45561,
+          "fpr": 0.044167,
+          "tpr": 1.0,
+          "auroc": 1.0
+        }
+      },
+      "clean_honest_accept": 0.3517,
+      "sf30_overall": {
+        "train_mse": 0.657807,
+        "dev_mse": 1.175259,
+        "test_benign_mse": 1.09542,
+        "fpr": 0.02045,
+        "tpr": 0.73868,
+        "auroc": 0.966961
+      },
+      "sf30_honest_mse": 1.164833,
+      "sf30_attacker_reject": 0.7852,
+      "dev_mse_trajectory": [
+        2.089,
+        2.0761,
+        2.0631,
+        2.0492,
+        2.0319,
+        1.9462,
+        1.2176,
+        1.1776
+      ],
+      "auroc_trajectory": [
+        0.9533,
+        0.9533,
+        0.9533,
+        0.9534,
+        0.9536,
+        0.955,
+        0.9678,
+        0.9669
+      ],
+      "forgetting_delta": 0.0,
+      "wall_sec_clean": 6.558
+    },
+    {
+      "id": "alt2_tanh_adam_slog",
+      "label": "Alt-2 (Tanh/Adam/SignedLog±8)",
+      "activation": "tanh",
+      "optimizer": "adam",
+      "lr": 0.001,
+      "normalization": "signed_log_robust_clip8",
+      "init_mode": "xavier_uniform",
+      "memory_peak_bytes": 383879,
+      "memory_pct_512kib": 73.22,
+      "headroom_bytes": 140409,
+      "within_512kib": true,
+      "clean_overall": {
+        "train_mse": 0.161409,
+        "dev_mse": 0.749706,
+        "test_benign_mse": 0.651602,
+        "fpr": 0.0195,
+        "tpr": 0.75348,
+        "auroc": 0.973166
+      },
+      "clean_by_dataset": {
+        "medbiot32_mac": {
+          "count": 32,
+          "test_benign_mse": 0.072266,
+          "fpr": 0.001719,
+          "tpr": 0.7045,
+          "auroc": 0.999331
+        },
+        "medbiot9": {
+          "count": 5,
+          "test_benign_mse": 0.611312,
+          "fpr": 0.1195,
+          "tpr": 0.9356,
+          "auroc": 0.980267
+        },
+        "nbaiot10_full": {
+          "count": 10,
+          "test_benign_mse": 2.427986,
+          "fpr": 0.0195,
+          "tpr": 0.7452,
+          "auroc": 0.881735
+        },
+        "nbaiot30_dirichlet_a01": {
+          "count": 3,
+          "test_benign_mse": 0.977056,
+          "fpr": 0.0425,
+          "tpr": 1.0,
+          "auroc": 0.987
+        }
+      },
+      "clean_honest_accept": 0.1423,
+      "sf30_overall": {
+        "train_mse": 0.161486,
+        "dev_mse": 0.754768,
+        "test_benign_mse": 0.652513,
+        "fpr": 0.0195,
+        "tpr": 0.75364,
+        "auroc": 0.973178
+      },
+      "sf30_honest_mse": 0.737964,
+      "sf30_attacker_reject": 0.9653,
+      "dev_mse_trajectory": [
+        1.7137,
+        1.358,
+        1.1023,
+        0.9581,
+        0.8684,
+        0.8096,
+        0.7759,
+        0.7497
+      ],
+      "auroc_trajectory": [
+        0.9559,
+        0.963,
+        0.968,
+        0.9702,
+        0.97,
+        0.9709,
+        0.9718,
+        0.9732
+      ],
+      "forgetting_delta": 0.0,
+      "wall_sec_clean": 8.909
+    },
+    {
+      "id": "alt3_tanh_sgd_asinh",
+      "label": "Alt-3 (Tanh/SGD/Asinh)",
+      "activation": "tanh",
+      "optimizer": "sgd",
+      "lr": 0.03,
+      "normalization": "device_robust_asinh",
+      "init_mode": "xavier_uniform",
+      "memory_peak_bytes": 262855,
+      "memory_pct_512kib": 50.14,
+      "headroom_bytes": 261433,
+      "within_512kib": true,
+      "clean_overall": {
+        "train_mse": 0.142186,
+        "dev_mse": 0.223816,
+        "test_benign_mse": 0.203502,
+        "fpr": 0.01955,
+        "tpr": 0.77092,
+        "auroc": 0.987393
+      },
+      "clean_by_dataset": {
+        "medbiot32_mac": {
+          "count": 32,
+          "test_benign_mse": 0.066312,
+          "fpr": 0.0025,
+          "tpr": 0.736938,
+          "auroc": 0.999419
+        },
+        "medbiot9": {
+          "count": 5,
+          "test_benign_mse": 0.40278,
+          "fpr": 0.1235,
+          "tpr": 0.8016,
+          "auroc": 0.975012
+        },
+        "nbaiot10_full": {
+          "count": 10,
+          "test_benign_mse": 0.55451,
+          "fpr": 0.02025,
+          "tpr": 0.8414,
+          "auroc": 0.954444
+        },
+        "nbaiot30_dirichlet_a01": {
+          "count": 3,
+          "test_benign_mse": 0.164713,
+          "fpr": 0.025833,
+          "tpr": 0.847333,
+          "auroc": 0.989572
+        }
+      },
+      "clean_honest_accept": 0.3326,
+      "sf30_overall": {
+        "train_mse": 0.142504,
+        "dev_mse": 0.22395,
+        "test_benign_mse": 0.203685,
+        "fpr": 0.01955,
+        "tpr": 0.76916,
+        "auroc": 0.987297
+      },
+      "sf30_honest_mse": 0.228976,
+      "sf30_attacker_reject": 0.9147,
+      "dev_mse_trajectory": [
+        0.3671,
+        0.3377,
+        0.3108,
+        0.2868,
+        0.2663,
+        0.2491,
+        0.2351,
+        0.2238
+      ],
+      "auroc_trajectory": [
+        0.98,
+        0.9822,
+        0.9837,
+        0.9847,
+        0.9854,
+        0.986,
+        0.9866,
+        0.9874
+      ],
+      "forgetting_delta": 0.0,
+      "wall_sec_clean": 7.031
+    },
+    {
+      "id": "alt4_relu_sgd_asinh",
+      "label": "Alt-4 (ReLU/SGD/Asinh)",
+      "activation": "relu",
+      "optimizer": "sgd",
+      "lr": 0.03,
+      "normalization": "device_robust_asinh",
+      "init_mode": "kaiming_uniform",
+      "memory_peak_bytes": 262855,
+      "memory_pct_512kib": 50.14,
+      "headroom_bytes": 261433,
+      "within_512kib": true,
+      "clean_overall": {
+        "train_mse": 0.296339,
+        "dev_mse": 0.381647,
+        "test_benign_mse": 0.361999,
+        "fpr": 0.01795,
+        "tpr": 0.76216,
+        "auroc": 0.979882
+      },
+      "clean_by_dataset": {
+        "medbiot32_mac": {
+          "count": 32,
+          "test_benign_mse": 0.258724,
+          "fpr": 0.001875,
+          "tpr": 0.75825,
+          "auroc": 0.999456
+        },
+        "medbiot9": {
+          "count": 5,
+          "test_benign_mse": 0.526483,
+          "fpr": 0.1155,
+          "tpr": 0.8016,
+          "auroc": 0.974892
+        },
+        "nbaiot10_full": {
+          "count": 10,
+          "test_benign_mse": 0.661072,
+          "fpr": 0.0195,
+          "tpr": 0.7316,
+          "auroc": 0.916948
+        },
+        "nbaiot30_dirichlet_a01": {
+          "count": 3,
+          "test_benign_mse": 0.192545,
+          "fpr": 0.021667,
+          "tpr": 0.84,
+          "auroc": 0.989195
+        }
+      },
+      "clean_honest_accept": 0.3562,
+      "sf30_overall": {
+        "train_mse": 0.297113,
+        "dev_mse": 0.382746,
+        "test_benign_mse": 0.36314,
+        "fpr": 0.01755,
+        "tpr": 0.76004,
+        "auroc": 0.979826
+      },
+      "sf30_honest_mse": 0.389023,
+      "sf30_attacker_reject": 0.8161,
+      "dev_mse_trajectory": [
+        0.3973,
+        0.3945,
+        0.392,
+        0.3896,
+        0.3874,
+        0.3854,
+        0.3834,
+        0.3816
+      ],
+      "auroc_trajectory": [
+        0.9788,
+        0.979,
+        0.9791,
+        0.9793,
+        0.9795,
+        0.9796,
+        0.9797,
+        0.9799
+      ],
+      "forgetting_delta": 0.0,
+      "wall_sec_clean": 6.468
+    }
+  ]
+}

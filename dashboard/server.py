@@ -18,6 +18,11 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from iot50.adaptive_scheduler import ResourceAwareScheduler
+
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 DEMO_DATA_DIR = ROOT / "docs" / "demo_data"
 DOCKER_STATS_PATH = ROOT / "docs" / "docker_50_stats_summary.json"
@@ -132,6 +137,7 @@ class LiveRunManager:
 
 
 LIVE_MGR = LiveRunManager()
+STREAM_SCHED = ResourceAwareScheduler()
 
 
 def _parse_mib(mem_str: str) -> float:
@@ -272,6 +278,23 @@ def make_handler():
                 self._send_json(200, LIVE_MGR.state())
                 return
 
+            if path == "/api/stream-state":
+                self._send_json(200, STREAM_SCHED.snapshot())
+                return
+
+            extra_json_routes = {
+                "/api/model-comparison": DEMO_DATA_DIR / "model_comparison_6way.json",
+                "/api/false-rejection": DEMO_DATA_DIR / "false_rejection_analysis.json",
+                "/api/load-matrix": DEMO_DATA_DIR / "load_matrix_30.json",
+            }
+            if path in extra_json_routes:
+                data = _load_json(extra_json_routes[path])
+                if data is None:
+                    self._send_json(404, {"error": f"Veri dosyası henüz üretilmedi: {extra_json_routes[path].name}"})
+                    return
+                self._send_json(200, data)
+                return
+
             self._send_json(404, {"error": "not_found"})
 
         def do_POST(self) -> None:
@@ -286,6 +309,30 @@ def make_handler():
                 res = LIVE_MGR.start(str(body.get("scenario", "sleeper_30")))
                 self._send_json(200 if res.get("ok") else 409, res)
                 return
+
+            if path == "/api/stream-state":
+                try:
+                    length = int(self.headers.get("Content-Length", "0"))
+                    body = json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
+                except Exception:
+                    self._send_json(400, {"ok": False, "error": "Geçersiz JSON"})
+                    return
+                action = str(body.get("action", "inject_traffic"))
+                if action == "pause_to_waiting":
+                    self._send_json(200, STREAM_SCHED.pause_to_waiting())
+                elif action == "inject_traffic":
+                    self._send_json(200, STREAM_SCHED.inject_traffic_batch(
+                        n_events=int(body.get("n_events", 8)),
+                        n_peers=int(body.get("n_peers", 3)),
+                        n_anomalies=int(body.get("n_anomalies", 1)),
+                        trigger_stale_gossip=bool(body.get("trigger_stale_gossip", False)),
+                    ))
+                elif action == "reset":
+                    self._send_json(200, STREAM_SCHED.reset())
+                else:
+                    self._send_json(400, {"ok": False, "error": f"Geçersiz action: {action}"})
+                return
+
             self._send_json(404, {"error": "not_found"})
 
     return DashboardHandler

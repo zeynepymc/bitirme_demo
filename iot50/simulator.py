@@ -47,6 +47,8 @@ def run_50dev_experiment(
     error_feedback: bool = True,
     optimizer: str = "adam",
     lr: float = 1e-3,
+    activation: str = "relu",
+    init_mode: str = "kaiming_uniform",
     reassembly_cap_bytes: int = DEFAULT_REASSEMBLY_CAP_BYTES,
     defense_cfg: Optional[DefenseConfig] = None,
     bandit_mode: str = "thompson",
@@ -85,7 +87,7 @@ def run_50dev_experiment(
     n = len(manifest)
     dcfg = defense_cfg if defense_cfg is not None else DefenseConfig()
     dev_ids = [m["device_id"] for m in manifest]
-    init_w = create_initial_weights(model_seed, input_dim=80)
+    init_w = create_initial_weights(model_seed, input_dim=80, init_mode=init_mode)
     mask, mask_meta = make_shared_mask(mask_type, init_w, target_active=target_active, mask_seed=mask_seed)
 
     atk_ids = select_attackers(dev_ids, attacker_ratio, attack_seed) if (attack_type != "none" and attacker_ratio > 0.0) else set()
@@ -111,10 +113,10 @@ def run_50dev_experiment(
 
     for i, entry in enumerate(manifest):
         sp = bundle[entry["device_id"]]
-        ae = NumPyAutoencoder(input_dim=80, optimizer=optimizer, lr=lr)
+        ae = NumPyAutoencoder(input_dim=80, optimizer=optimizer, lr=lr, activation=activation)
         ae.load_state(init_w)
         ae.set_mask(mask)
-        tpl = NumPyAutoencoder(input_dim=80, optimizer=optimizer, lr=lr)
+        tpl = NumPyAutoencoder(input_dim=80, optimizer=optimizer, lr=lr, activation=activation)
         tpl.set_mask(mask)
         aes.append(ae)
         tpls.append(tpl)

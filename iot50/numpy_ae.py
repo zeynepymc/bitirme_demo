@@ -26,16 +26,30 @@ def create_initial_weights(
     model_seed: int = 42,
     input_dim: int = DEFAULT_INPUT_DIM,
     hidden: Tuple[int, ...] = DEFAULT_HIDDEN,
+    init_mode: str = "kaiming_uniform",
 ) -> Dict[str, np.ndarray]:
-    """Deterministic uniform(-1/sqrt(fan_in), 1/sqrt(fan_in)) initialization matching PyTorch Linear."""
+    """Deterministic initialization.
+
+    - `kaiming_uniform`: uniform(-1/sqrt(fan_in), 1/sqrt(fan_in)) matching PyTorch Linear.
+    - `xavier_uniform`: uniform(-sqrt(6/(fan_in+fan_out)), +sqrt(6/(fan_in+fan_out))) with bias=0
+      (matching Kerem's optional/ae.py contract).
+    """
     dims = tuple([int(input_dim)] + [int(h) for h in hidden] + [int(input_dim)])
-    g = rng(model_seed, MODEL_INIT, int(input_dim), len(hidden), 0)
+    mode = str(init_mode).lower()
+    if mode not in ("kaiming_uniform", "xavier_uniform"):
+        raise ValueError(f"Unsupported init_mode: {init_mode}")
+    g = rng(model_seed, MODEL_INIT, int(input_dim), len(hidden), 0 if mode == "kaiming_uniform" else 1)
     state: Dict[str, np.ndarray] = {}
     for i, (wk, bk) in enumerate(layer_keys(dims)):
         fan_in, fan_out = dims[i], dims[i + 1]
-        bound = 1.0 / math.sqrt(fan_in)
-        state[wk] = g.uniform(-bound, bound, size=(fan_out, fan_in)).astype(np.float32)
-        state[bk] = g.uniform(-bound, bound, size=(fan_out,)).astype(np.float32)
+        if mode == "kaiming_uniform":
+            bound = 1.0 / math.sqrt(fan_in)
+            state[wk] = g.uniform(-bound, bound, size=(fan_out, fan_in)).astype(np.float32)
+            state[bk] = g.uniform(-bound, bound, size=(fan_out,)).astype(np.float32)
+        else:
+            limit = math.sqrt(6.0 / float(fan_in + fan_out))
+            state[wk] = g.uniform(-limit, limit, size=(fan_out, fan_in)).astype(np.float32)
+            state[bk] = np.zeros((fan_out,), dtype=np.float32)
     return state
 
 
@@ -88,6 +102,7 @@ class NumPyAutoencoder:
         beta2: float = 0.999,
         eps: float = 1e-8,
         momentum: float = 0.9,
+        activation: str = "relu",
     ):
         self.input_dim = int(input_dim)
         self.hidden = tuple(int(h) for h in hidden)
@@ -95,6 +110,9 @@ class NumPyAutoencoder:
         self.keys = layer_keys(self.dims)
         self.state_keys = sorted([k for pair in self.keys for k in pair])
         self.n_layers = len(self.keys)
+        self.activation = str(activation).lower()
+        if self.activation not in ("relu", "tanh"):
+            raise ValueError(f"Unsupported activation: {activation}")
         self.state: Dict[str, np.ndarray] = create_initial_weights(42, self.input_dim, self.hidden)
         self.mask: Optional[Dict[str, np.ndarray]] = None
 
@@ -148,9 +166,15 @@ class NumPyAutoencoder:
             b = self.state[bk]
             z = a @ W.T + b
             if i < self.n_layers - 1:
-                relu_mask = (z > 0.0).astype(np.float32)
-                cache.append((a, relu_mask))
-                a = z * relu_mask
+                if self.activation == "relu":
+                    act_deriv = (z > 0.0).astype(np.float32)
+                    cache.append((a, act_deriv))
+                    a = z * act_deriv
+                else:
+                    h = np.tanh(z).astype(np.float32)
+                    act_deriv = (np.float32(1.0) - h * h).astype(np.float32)
+                    cache.append((a, act_deriv))
+                    a = h
             else:
                 cache.append((a, None))
                 a = z

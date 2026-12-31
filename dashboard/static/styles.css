@@ -416,8 +416,53 @@ canvas {
   color: var(--muted);
 }
 
+.analysis-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.stream-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.status-pill.waiting {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.status-pill.active {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-table th, .mini-table td {
+  padding: 3px 4px;
+  border-bottom: 1px solid rgba(34, 48, 64, 0.7);
+  text-align: left;
+}
+
+.mini-table th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
 @media (max-width: 1100px) {
   .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .console-grid, .bottom-grid { grid-template-columns: 1fr; }
+  .console-grid, .bottom-grid, .analysis-strip { grid-template-columns: 1fr; }
   .topo-wrap { height: 340px; }
 }

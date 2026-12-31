@@ -767,6 +767,62 @@
     requestAnimationFrame(animate);
   }
 
+  async function refreshStreamState(actionPayload) {
+    try {
+      const st = actionPayload
+        ? await fetchJson("/api/stream-state", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(actionPayload),
+          })
+        : await fetchJson("/api/stream-state");
+      const pill = document.getElementById("streamStatusPill");
+      if (pill) {
+        pill.textContent = st.status;
+        pill.className = "status-pill " + (st.status === "ACTIVE" ? "active" : "waiting");
+      }
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt("stVersion", "v" + st.model_version);
+      setTxt("stEvents", `${st.events_processed} / ${st.alerts_raised}`);
+      setTxt("stStale", String(st.stale_base_rejected));
+      setTxt("stDefer", `${st.deferred_training} (atılan: ${st.shed_peers})`);
+    } catch (_) {}
+  }
+
+  async function loadAnalysisPanels() {
+    const mmEl = document.getElementById("modelMatrixSummary");
+    if (mmEl) {
+      try {
+        const mm = await fetchJson("/api/model-comparison");
+        const rowsHtml = (mm.configs || []).map((r) =>
+          `<tr><td>${r.label.split(" (")[0]}</td><td>%${r.memory_pct_512kib.toFixed(0)}</td><td>${fmtPct(r.clean_overall.auroc, 2)}</td><td>${fmtPct(r.sf30_attacker_reject, 1)}</td></tr>`
+        ).join("");
+        mmEl.innerHTML = `<table class="mini-table"><thead><tr><th>Model</th><th>512K</th><th>AUROC</th><th>SF30 Red</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+      } catch (_) {
+        mmEl.textContent = "Veri henüz üretilmedi.";
+      }
+    }
+    const flEl = document.getElementById("frLoadSummary");
+    if (flEl) {
+      try {
+        const [fr, lm] = await Promise.all([fetchJson("/api/false-rejection"), fetchJson("/api/load-matrix")]);
+        const cleanHard = (fr.rows || []).find((x) => x.profile === "hard_dev_winner" && x.scenario === "clean");
+        const cleanSoft = (fr.rows || []).find((x) => x.profile === "soft_noniid_trust" && x.scenario === "clean");
+        const sfSoft = (fr.rows || []).find((x) => x.profile === "soft_noniid_trust" && x.scenario === "sign_flip_30");
+        const sm = lm.summary || {};
+        flEl.innerHTML = `
+          <div class="kv-grid">
+            <div class="kv-item"><span class="kv-k">Temiz Karantina (Hard → Soft)</span><span class="kv-v">${cleanHard ? fmtNum(cleanHard.mean_quarantined_honest, 1) : "—"} → ${cleanSoft ? fmtNum(cleanSoft.mean_quarantined_honest, 1) : "—"}</span></div>
+            <div class="kv-item"><span class="kv-k">Soft SF30 Sald. Red</span><span class="kv-v">${sfSoft ? fmtPct(sfSoft.attacker_reject_rate, 1) : "—"}</span></div>
+            <div class="kv-item"><span class="kv-k">&gt;512 KiB Hücre (Sabit → Adapt.)</span><span class="kv-v">${sm.fixed_exceeds_512kib_cells ?? "—"}/30 → ${sm.adaptive_exceeds_512kib_cells ?? "—"}/30</span></div>
+            <div class="kv-item"><span class="kv-k">Sessiz Model Ezme</span><span class="kv-v">${sm.silent_overwrites_total ?? 0}</span></div>
+          </div>`;
+      } catch (_) {
+        flEl.textContent = "Veri henüz üretilmedi.";
+      }
+    }
+  }
+
   async function init() {
     try {
       const info = await fetchJson("/api/scenarios");
@@ -774,6 +830,14 @@
       state.dockerRef = info.docker_stats_ref || null;
       renderTabs();
       await refreshDockerStatus();
+      await refreshStreamState();
+      await loadAnalysisPanels();
+      const bP = document.getElementById("btnStreamPause");
+      const bI = document.getElementById("btnStreamInject");
+      const bB = document.getElementById("btnStreamBurst");
+      if (bP) bP.addEventListener("click", () => refreshStreamState({ action: "pause_to_waiting" }));
+      if (bI) bI.addEventListener("click", () => refreshStreamState({ action: "inject_traffic", n_events: 8, n_peers: 3, n_anomalies: 1 }));
+      if (bB) bB.addEventListener("click", () => refreshStreamState({ action: "inject_traffic", n_events: 64, n_peers: 12, n_anomalies: 2, trigger_stale_gossip: true }));
       const firstAvail = state.scenarios.find((s) => s.id === "sleeper_30" && s.available)
         || state.scenarios.find((s) => s.available);
       if (firstAvail) await loadScenario(firstAvail.id);

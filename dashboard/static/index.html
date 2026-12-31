@@ -141,6 +141,42 @@
       </section>
     </section>
 
+    <section class="analysis-strip" aria-label="Entegrasyon, WAITING yaşam döngüsü ve uyarlanabilir zamanlama">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Akış Yaşam Döngüsü (Adım 9–10)</h2>
+          <span id="streamStatusPill" class="status-pill waiting">WAITING</span>
+        </div>
+        <div id="streamMetrics" class="kv-grid">
+          <div class="kv-item"><span class="kv-k">Model Sürümü</span><span class="kv-v" id="stVersion">v0</span></div>
+          <div class="kv-item"><span class="kv-k">İşlenen / Alarm</span><span class="kv-v" id="stEvents">0 / 0</span></div>
+          <div class="kv-item"><span class="kv-k">Stale Base Ret</span><span class="kv-v" id="stStale">0</span></div>
+          <div class="kv-item"><span class="kv-k">Ertelenen Eğitim</span><span class="kv-v" id="stDefer">0</span></div>
+        </div>
+        <div class="stream-actions">
+          <button id="btnStreamPause" class="btn" type="button">Akışı Duraklat → WAITING</button>
+          <button id="btnStreamInject" class="btn primary" type="button">Yeni Trafik Enjekte Et</button>
+          <button id="btnStreamBurst" class="btn" type="button">Yoğun Yük (64+12)</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>6'lı Model Matrisi & Şema</h2>
+          <span class="panel-sub">Ortak: aligned_80_jit</span>
+        </div>
+        <div id="modelMatrixSummary" class="inspector-body muted">Yükleniyor...</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>False Rejection & 30-Hücre Yük</h2>
+          <span class="panel-sub">Non-IID güven & 512 KiB</span>
+        </div>
+        <div id="frLoadSummary" class="inspector-body muted">Yükleniyor...</div>
+      </section>
+    </section>
+
     <footer class="footer-note">
       <span>Bilimsel kurallar: SRS-ICI-02 (saldırgan kimlikleri savunmadan yalıtılmıştır) · SRS-DNY-03 (sıfır-gün sızıntısız) · Salt-okunur veri (:ro)</span>
       <span>Sıfır sahte veri: tüm eğriler ve sayılar gerçek Linux Docker & simülatör çıktılarından okunur.</span>

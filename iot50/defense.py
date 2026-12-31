@@ -30,6 +30,10 @@ class DefenseConfig:
     use_low_trust_budget: bool = False
     low_trust_threshold: float = 0.30
     low_trust_max_share: float = 0.20
+    use_soft_noniid_evidence: bool = False
+    soft_rel_tol: float = 0.35
+    soft_cos_hostile: float = -0.20
+    mild_reject_evidence: float = 0.48
 
 
 def delta_vec(w_a: Dict[str, np.ndarray], w_b: Dict[str, np.ndarray], keys: List[str]) -> np.ndarray:
@@ -183,7 +187,14 @@ def aggregate_and_validate_round(
             if c_reason == "cosine_zero_norm":
                 zero_norm_events += 1
             if not c_ok:
-                per_peer.append({"src": s, "accepted": False, "reason": c_reason, "evidence": 0.15, "cos": cos_val, "rel_delta": None})
+                if cfg.use_soft_noniid_evidence:
+                    is_mild = cos_val is not None and float(cos_val) >= float(cfg.soft_cos_hostile)
+                    ev_c = float(cfg.mild_reject_evidence) if is_mild else 0.05
+                    reason_c = "cosine_mild_noniid" if is_mild else "cosine_hostile_reject"
+                else:
+                    ev_c = 0.15
+                    reason_c = c_reason
+                per_peer.append({"src": s, "accepted": False, "reason": reason_c, "evidence": round(ev_c, 6), "cos": cos_val, "rel_delta": None})
                 continue
 
         # 2. Norm clip update delta
@@ -204,9 +215,15 @@ def aggregate_and_validate_round(
             rel_delta = (l_cand - l_base) / max(l_base, 1e-8)
             ev = continuous_evidence(rel_delta, cfg.rel_tol)
             if not (math.isfinite(l_cand) and rel_delta <= cfg.rel_tol):
+                if cfg.use_soft_noniid_evidence and math.isfinite(l_cand) and rel_delta <= float(cfg.soft_rel_tol):
+                    ev_out = float(cfg.mild_reject_evidence)
+                    reason_out = "mild_noniid_rel_tol"
+                else:
+                    ev_out = ev
+                    reason_out = "exceeds_rel_tol"
                 per_peer.append({
-                    "src": s, "accepted": False, "reason": "exceeds_rel_tol",
-                    "evidence": round(ev, 6), "cos": cos_val, "rel_delta": round(rel_delta, 6),
+                    "src": s, "accepted": False, "reason": reason_out,
+                    "evidence": round(ev_out, 6), "cos": cos_val, "rel_delta": round(rel_delta, 6),
                     "was_clipped": was_clipped, "raw_norm": round(raw_norm, 5),
                 })
                 continue
